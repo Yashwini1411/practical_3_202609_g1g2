@@ -1,14 +1,21 @@
 
+
 import 'dart:math';
 
+
 import 'package:flutter/material.dart';
+
+import 'info.dart';
+
 
 void main() {
   runApp(const MyApp());
 }
 
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
+
 
   // This widget is the root of your application.
   @override
@@ -23,33 +30,42 @@ class MyApp extends StatelessWidget {
   }
 }
 
+
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
 
+
   final String title;
+
 
   @override
   State<MyHomePage> createState() => _MyHomePageState();
 }
+
 
 class _MyHomePageState extends State<MyHomePage> {
   double _bmi = 0.0;
   double _weight = 0.0;
   double _height = 0.0;
 
+
   String _bmiOutput = '';
   String _bmiImage = 'assets/images/empty.png';
+
 
   // controller
   final TextEditingController _weightCtrl = TextEditingController();
   final TextEditingController _heightCtrl = TextEditingController();
 
+
   void _calculateBMI() {
     _weight = double.tryParse(_weightCtrl.text) ?? 0.0;
     _height = double.tryParse(_heightCtrl.text) ?? 0.0;
 
+
     setState(() {
       _bmi = _weight / pow(_height, 2);
+
 
       if (_bmi < 18.5) {
         _bmiImage = 'assets/images/under.png';
@@ -64,9 +80,11 @@ class _MyHomePageState extends State<MyHomePage> {
     });
   }
 
+
   void _resetScreen() {
     _weightCtrl.clear();
     _heightCtrl.clear();
+
 
     setState(() {
       _bmi = 0.0;
@@ -74,6 +92,7 @@ class _MyHomePageState extends State<MyHomePage> {
       _bmiImage = 'assets/images/empty.png';
     });
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -126,6 +145,7 @@ class _MyHomePageState extends State<MyHomePage> {
                     ),
                   ),
 
+
                 ],
               ),
               const Text (
@@ -138,7 +158,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 controller: _weightCtrl,
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(
-                  labelText: 'Enter weight (kg)'
+                    labelText: 'Enter weight (kg)'
                 ),
               ),
               TextField(
@@ -149,16 +169,29 @@ class _MyHomePageState extends State<MyHomePage> {
                 ),
               ),
 
+              IconButton(
+                  onPressed: (){
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => Info(bmi: _bmiOutput),
+                      ),
+                    );
+                  },
+                  icon: Icon(Icons.info,size:48, color: Colors.amber,)
+              ),
+
               Row(
                 mainAxisAlignment: .center,
                 children: [
                   ElevatedButton(
-                    onPressed: _resetScreen, child: Text('Reset')),
+                      onPressed: _resetScreen, child: Text('Reset')),
                   ElevatedButton(
                       onPressed: _calculateBMI, child: Text('Calculate')),
                 ],
               ),
               Expanded(child: SizedBox()),
+
 
             ],
           ),
@@ -167,3 +200,4 @@ class _MyHomePageState extends State<MyHomePage> {
     );
   }
 }
+
